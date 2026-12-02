@@ -94,16 +94,18 @@ double calculateAverage(int nums[], int size)
 
 int main()
 {
-    const int size = 10;
-    int nums[size];
-    readValues(nums, size);
-    double average = calculateAverage(nums, size);
+    //Declare variables
+    const int ARR_SIZE = 10;
+    int nums[ARR_SIZE];
     
+    //Invoke methods and print results
+    readValues(nums, ARR_SIZE);
+    double average = calculateAverage(nums, ARR_SIZE);
     cout << "Values: ";
-    displayValues(nums, size);
+    displayValues(nums, ARR_SIZE);
     cout << "Average: " << average << endl;
-    cout << "Largest: " << findLargest(nums, size) << endl;
-    cout << "Values above average: " << countAboveAverage(nums, size, average) << endl;
+    cout << "Largest: " << findLargest(nums, ARR_SIZE) << endl;
+    cout << "Values above average: " << countAboveAverage(nums, ARR_SIZE, average) << endl;
 
      
 
