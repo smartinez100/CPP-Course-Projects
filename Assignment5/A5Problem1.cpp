@@ -34,7 +34,7 @@ bool readStudents(const string& filename, vector<Student>& students)
  */
 double calculateAverage(const vector<double>& scores)
 {
-    if(scores.empty() == 1)
+    if(scores.empty())
     {
         return 0.0;
     }
@@ -88,11 +88,39 @@ void processStudents(vector<Student>& students)
         student.grade = calculateLetterGrade(student.average);
     }
 }
+/**
+ * Purpose:
+ * 
+ * @param students 
+ */
 double calculateClassAverage(const vector<Student>& students)
 {
+    if(students.empty())
+    {
+        return 0.0;
+    }
+    double sum = 0.0;
+    for(Student student : students)
+    {
+        sum += student.average;
+    }
+    return sum / students.size();
 }
 const Student* findHighest(const vector<Student>& students)
 {
+    if(students.empty())
+    {
+        return nullptr;
+    }
+    const Student* highestScoreStudent = &students[0];
+    for(int i = 1; i < students.size(); i++)
+    {
+        if(students[i].average > highestScoreStudent->average)
+        {
+            highestScoreStudent = &students[i];
+        }
+    }
+    return highestScoreStudent;
 }
 const Student* findLowest(const vector<Student>& students)
 {
