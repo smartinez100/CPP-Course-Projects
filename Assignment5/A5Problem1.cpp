@@ -89,9 +89,10 @@ void processStudents(vector<Student>& students)
     }
 }
 /**
- * Purpose:
+ * Purpose: To calculate and return the average score in the class of students
  * 
- * @param students 
+ * @param students the list of students with independant averages 
+ * @return a the class numerical grade average    
  */
 double calculateClassAverage(const vector<Student>& students)
 {
@@ -106,10 +107,19 @@ double calculateClassAverage(const vector<Student>& students)
     }
     return sum / students.size();
 }
+/**
+ * Purpose: Find and return the student who has the highest numerical average within a vector
+ * 
+ * @param students the list of students in a class with averages
+ * @return a pointer to the student object witht the highest average
+ */
 const Student* findHighest(const vector<Student>& students)
 {
     if(students.empty())
-    {
+    {  
+
+
+
         return nullptr;
     }
     const Student* highestScoreStudent = &students[0];
@@ -122,8 +132,27 @@ const Student* findHighest(const vector<Student>& students)
     }
     return highestScoreStudent;
 }
+/**
+ * Purpose: Find and return the student with the lowest numerical average within a vector
+ * 
+ * @param students the list of students with averages
+ * @return a pointer to the student with the lowest average
+ */
 const Student* findLowest(const vector<Student>& students)
 {
+    if(students.empty())
+    {
+        return nullptr;
+    }
+    const Student* lowestScoreStudent = &students[0];
+    for(Student student : students)
+    {
+        if(student.average < lowestScoreStudent->average)
+        {
+            lowestScoreStudent = &student;
+        }
+    }
+    return lowestScoreStudent;
 }
 void generateReport(ostream& out, const vector<Student>& students)
 {
