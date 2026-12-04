@@ -1,0 +1,13 @@
+ STUDENT PERFORMANCE REPORT
+==========================================
+Name                   Average      Grade
+------------------------------------------
+Maria                    88.75           B
+David                    77.00           C
+Aisha                    94.00           A
+James                    71.00           C
+==========================================
+Total students: 4
+Class average: 82.69
+Highest average: Aisha (94.00)
+Lowest average: James (71.00)
